@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { ClearSectionHash } from "@/components/layout/clear-section-hash";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -58,6 +59,14 @@ export default function RootLayout({
     // have chosen light.
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        {/* A refresh should keep the visitor's place. With a #section in the
+            address the browser jumps to that section instead, so drop it
+            before the browser gets that far. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(location.hash&&(performance.getEntriesByType("navigation")[0]||{}).type==="reload")history.replaceState(history.state,"",location.pathname+location.search)`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -104,6 +113,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
+          <ClearSectionHash />
           <Navbar />
           <main id="main-content" tabIndex={-1}>
             {children}

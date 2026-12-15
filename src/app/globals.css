@@ -82,6 +82,10 @@ body {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Chrome restores a refreshed page by lining up an element on screen. Ours
+     start 20px low and slide up as they fade in, so every refresh landed 20px
+     further down. Without an anchor it uses the scroll position instead. */
+  overflow-anchor: none;
 }
 
 /*
