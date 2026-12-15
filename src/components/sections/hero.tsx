@@ -37,8 +37,8 @@ export function Hero() {
                 {SITE_CONFIG.jobTitle}.
               </span>
               <GlitchText
-                text="Software Engineer. Former D1 Athlete."
-                className="mt-4 grid text-balance font-bold font-sans gradient-text text-[1.35rem] leading-tight sm:text-3xl lg:text-[2.1rem]"
+                text={"Software Engineer.\nFormer D1 Athlete."}
+                className="mt-4 grid whitespace-pre-line font-bold font-sans gradient-text text-[1.8rem] leading-[1.15] sm:text-4xl lg:text-[3.1rem]"
                 delay={800}
                 speed={28}
               />
@@ -107,8 +107,8 @@ export function Hero() {
                 alt="Andrew Vu"
                 width={340}
                 height={420}
-                sizes="(max-width: 768px) 260px, 340px"
-                className="relative h-[340px] w-[260px] rounded-2xl border-2 border-border object-cover shadow-2xl md:h-[420px] md:w-[340px]"
+                sizes="(max-width: 1023px) 260px, 340px"
+                className="relative h-[340px] w-[260px] rounded-2xl border-2 border-border object-cover shadow-2xl lg:h-[420px] lg:w-[340px]"
                 priority
               />
             </div>

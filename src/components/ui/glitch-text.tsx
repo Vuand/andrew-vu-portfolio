@@ -48,7 +48,11 @@ export function GlitchText({
       lastTime.current = timestamp;
 
       const locked = text.slice(0, revealed.current);
-      const remaining = text.length - revealed.current;
+      // Scramble only to the end of the current line, so the random characters
+      // never make a line longer than its finished text.
+      const lineEnd = text.indexOf("\n", revealed.current);
+      const remaining =
+        (lineEnd === -1 ? text.length : lineEnd) - revealed.current;
       const scrambled = Array.from({ length: Math.min(remaining, 4) }, () =>
         CHARS[Math.floor(Math.random() * CHARS.length)]
       ).join("");
