@@ -168,9 +168,9 @@ export const PROJECTS: Project[] = [
       "AWS S3",
       "Async Worker Pipeline",
     ],
-    role: "Founding Engineer — Early-Stage Startup",
-    period: "Jan 2026 – Jun 2026",
-    status: "V1 (forehand) approaching TestFlight; multi-stroke roadmap in progress",
+    role: "Founder & Engineer — Early-Stage Startup",
+    period: "Jan 2026 – Present",
+    status: "V1 (forehand) in internal TestFlight testing; multi-stroke roadmap in progress",
     confidential: true,
     screenshots: [
       {
@@ -241,7 +241,7 @@ export const PROJECTS: Project[] = [
     results: [
       "Version 1 works end-to-end on the forehand — record, analyze, get tips, track progress over time",
       "Coaching content reviewed and approved by qualified tennis coaches before any of it reaches users",
-      "App Store launch materials prepared; TestFlight beta submission in progress",
+      "V1 is in internal TestFlight testing, with App Store launch materials prepared",
       "Foundation is built to add every other major stroke without re-doing the work",
     ],
     links: [{ label: "strokevision.app", href: "https://strokevision.app" }],

@@ -1,21 +1,13 @@
-"use client";
-
 import Image from "next/image";
-import { ArrowDown, Download, Linkedin } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { ArrowDown, Linkedin } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { GlitchText } from "@/components/ui/glitch-text";
 import { SITE_CONFIG } from "@/lib/constants";
 
-export function Hero() {
-  const scrollToProjects = () => {
-    const el = document.getElementById("projects");
-    if (!el) return;
-    // A JS-specified "smooth" overrides the CSS scroll-behavior override, so
-    // the reduced-motion preference has to be checked here too.
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  };
+/** On phones the buttons stack, so they share the photo's width. */
+const HERO_BUTTON = "w-[260px] sm:w-auto";
 
+export function Hero() {
   return (
     <section
       id="hero"
@@ -31,76 +23,78 @@ export function Hero() {
         The hero deliberately has no entrance animation. framer-motion
         serialises `initial` into the prerendered HTML as opacity:0, which
         meant the LCP element could not paint until the JS bundle downloaded
-        and hydrated — and if JS failed, the resume download CTAs never
-        appeared at all. Everything above the fold now paints with the
-        document. GlitchText still animates the second heading line.
+        and hydrated. Everything above the fold now paints with the document,
+        and the buttons are plain anchors, so they work before (or without)
+        JavaScript. GlitchText still animates the second heading line.
       */}
-      <div className="relative mx-auto max-w-6xl px-6 py-28">
+      <div className="relative mx-auto w-full max-w-6xl px-6 py-28">
         {/* Two-column layout: text left, photo right */}
         <div className="flex flex-col items-center gap-12 md:flex-row md:items-center md:gap-14">
           {/* Text column */}
           <div className="flex-1 text-center md:text-left">
-            <div>
-              <span className="mb-8 inline-block rounded-full border border-border bg-card px-5 py-2 font-mono text-sm text-muted-foreground">
-                Bachelor of Science in Computer Science + Cybersecurity Certificate @ Oregon State University &middot; 2026
+            <h1 className="max-w-2xl font-bold tracking-tight text-foreground">
+              <span className="block text-4xl leading-[1.08] sm:text-5xl lg:text-[4.25rem]">
+                {SITE_CONFIG.jobTitle}.
               </span>
-            </div>
-
-            <h1 className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-[4.25rem]">
-              Software and security engineer.
-              <br />
               <GlitchText
-                text="Security-first mindset."
-                className="font-bold font-sans gradient-text"
+                text="Software Engineer. Former D1 Athlete."
+                className="mt-4 grid text-balance font-bold font-sans gradient-text text-[1.35rem] leading-tight sm:text-3xl lg:text-[2.1rem]"
                 delay={800}
-                speed={35}
+                speed={28}
               />
             </h1>
 
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl"
-            >
-              I build reliable software from frontend to infrastructure &mdash;
-              with security designed in, not bolted on. From validated LLM
-              pipelines to fraud-resistant payment systems.
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              I keep the infrastructure behind AI running reliably and build
+              intelligent software that brings artificial intelligence to the
+              sport I grew up playing.
             </p>
 
-            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap md:items-start"
-            >
-              <Button variant="primary" size="lg" onClick={scrollToProjects}>
-                View Projects
-                <ArrowDown className="h-5 w-5" />
-              </Button>
+            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
               <a
-                href="/documents/AndrewVu_Resume_SoftwareEngineer.pdf"
-                download
-                className={buttonVariants({ variant: "secondary", size: "lg" })}
+                href="#projects"
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "lg",
+                  className: HERO_BUTTON,
+                })}
               >
-                <Download className="h-5 w-5" />
-                Software Engineering Resume
+                Explore My Work
+                <ArrowDown className="h-5 w-5" />
               </a>
               <a
-                href="/documents/AndrewVu_Resume_Cybersecurity.pdf"
-                download
-                className={buttonVariants({ variant: "secondary", size: "lg" })}
+                href="#experience"
+                className={buttonVariants({
+                  variant: "secondary",
+                  size: "lg",
+                  className: HERO_BUTTON,
+                })}
               >
-                <Download className="h-5 w-5" />
-                Cybersecurity Resume
+                My Experience
+              </a>
+              <a
+                href="#contact"
+                className={buttonVariants({
+                  variant: "secondary",
+                  size: "lg",
+                  className: HERO_BUTTON,
+                })}
+              >
+                Get in Touch
               </a>
               {/* GitHub is deliberately not a top-of-page CTA: the public
                   repos contain no security work — coursework is restricted
                   and StrokeVision is a startup — so it undersells the case
                   this page is making. It remains in the footer. */}
-              <div className="flex gap-2">
-                <a
-                  href={SITE_CONFIG.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className={buttonVariants({ variant: "ghost", size: "icon" })}
-                >
-                  <Linkedin className="h-[22px] w-[22px]" />
-                </a>
-              </div>
+              <a
+                href={SITE_CONFIG.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className={buttonVariants({ variant: "ghost", size: "icon" })}
+              >
+                <Linkedin className="h-[22px] w-[22px]" />
+              </a>
             </div>
           </div>
 
@@ -109,7 +103,7 @@ export function Hero() {
             <div className="relative">
               <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-accent/20 to-purple-500/20 blur-sm" />
               <Image
-                src="/HeadShot.jpg"
+                src="/HeadShot4.jpg"
                 alt="Andrew Vu"
                 width={340}
                 height={420}
@@ -123,7 +117,7 @@ export function Hero() {
       </div>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }

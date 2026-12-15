@@ -63,8 +63,8 @@ Used sparingly for hero text highlight and key CTAs.
 
 | Component | Usage |
 |---|---|
-| **Bento Grid** | Homepage proof tiles, skills grid |
-| **Cards** | Project cards, proof tiles, skill categories |
+| **Bento Grid** | Skills grid |
+| **Cards** | Project cards, skill categories |
 | **Badge/Chip** | Tech tags, project status, filter chips |
 | **Button** | CTAs (primary solid, secondary outline, ghost) |
 | **Toast** | Email copy confirmation |

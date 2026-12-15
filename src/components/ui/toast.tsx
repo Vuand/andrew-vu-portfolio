@@ -23,7 +23,7 @@ export function Toast({ message, visible }: ToastProps) {
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             className={cn(
-              "fixed bottom-6 left-1/2 z-50 -translate-x-1/2",
+              "fixed bottom-6 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2",
               "flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-3 shadow-lg"
             )}
           >

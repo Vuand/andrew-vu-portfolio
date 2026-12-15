@@ -70,7 +70,9 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "glass border-b border-border shadow-sm" : "bg-transparent"
+        scrolled || mobileOpen
+          ? "glass border-b border-border shadow-sm"
+          : "bg-transparent"
       )}
     >
       <nav
@@ -145,7 +147,7 @@ export function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-2 text-foreground transition-colors hover:bg-muted cursor-pointer"
+            className="-mr-3 rounded-lg p-3 text-foreground transition-colors hover:bg-muted cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -159,16 +161,18 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu. Don't animate its height: to measure "auto",
+          framer-motion calls window.scrollTo with the old position, which
+          cancels the smooth scroll that tapping a section has just started. */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             id="mobile-menu"
-            className="overflow-hidden border-b border-border glass md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-card md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {isHome

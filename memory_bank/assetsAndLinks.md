@@ -4,7 +4,6 @@
 - **GitHub**: https://github.com/Vuand
 - **LinkedIn**: https://www.linkedin.com/in/andrewvu189/
 - **Email**: Andrewv11789@gmail.com
-- **Phone**: 503-954-7316
 
 ## Contact CTA
 - Primary CTA: Copy email to clipboard with toast confirmation
@@ -17,8 +16,8 @@
 ## File Placeholders Needed in `/public`
 
 ### Documents
-- [x] `/public/documents/AndrewVu_Resume_SoftwareEngineer.pdf` — SWE resume for download
-- [x] `/public/documents/AndrewVu_Resume_Cybersecurity.pdf` — Cybersecurity resume for download
+- None. `/resume` is the public resume. PDFs go out by email on request, so no
+  phone number or street address ever sits in `/public`.
 
 ### Images
 - [ ] `/public/images/headshot.jpg` — Professional headshot (square, ~400x400)

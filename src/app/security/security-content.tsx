@@ -3,11 +3,9 @@ import {
   Shield,
   AlertTriangle,
   BookOpen,
-  Download,
   Wrench,
   ExternalLink,
   ArrowRight,
-  MapPin,
   Plus,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -87,19 +85,9 @@ export function SecurityContent() {
             <p className="mt-3 text-xl text-accent md:text-2xl">
               {SECURITY_POSITIONING.headline}
             </p>
-            <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 shrink-0" />
-                Oregon, USA
-              </span>
-              <span>
-                B.S. Computer Science + Cybersecurity Certificate, Oregon State
-                University, 2026
-              </span>
-            </p>
-            {/* Plain dated text — Security+ is scheduled, not earned. No badge. */}
-            <p className="mt-2 text-base text-muted-foreground">
-              {SECURITY_POSITIONING.certification}
+            <p className="mt-5 text-base text-muted-foreground">
+              B.S. Computer Science + Cybersecurity Certificate, Oregon State
+              University, 2026
             </p>
           </header>
         </FadeIn>
@@ -329,31 +317,22 @@ export function SecurityContent() {
           ))}
         </div>
 
-        {/* 5 — Résumé download */}
+        {/* 5 — Résumé */}
         <FadeIn>
           <div className="mb-16 rounded-2xl border border-border bg-card p-8 text-center">
             <h2 className="text-2xl font-bold text-foreground">
-              Cybersecurity resume
+              Resume
             </h2>
             <p className="mx-auto mt-2 max-w-lg text-muted-foreground">
-              Tooling, coursework, and experience in one page.
+              Experience, education, and coursework on one page.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {/* TODO(andrew): replace public/documents/AndrewVu_Resume_Cybersecurity.pdf
-                  with the updated cybersecurity resume. The file currently at
-                  that path is the one committed in 6e239d4 and predates the
-                  three case studies on this page — a recruiter cross-checking
-                  the PDF against this page will not find them. No placeholder
-                  has been generated; drop the real file in at the same path
-                  and nothing here needs to change. */}
-              <a
-                href="/documents/AndrewVu_Resume_Cybersecurity.pdf"
-                download
+              <Link
+                href="/resume"
                 className={buttonVariants({ variant: "accent", size: "md" })}
               >
-                <Download className="h-4 w-4" />
-                Cybersecurity Resume
-              </a>
+                View Full Resume
+              </Link>
               <Link
                 href="/contact"
                 className={buttonVariants({ variant: "secondary", size: "md" })}

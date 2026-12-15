@@ -1,9 +1,9 @@
 import { Hero } from "@/components/sections/hero";
 import { RecruiterTLDR } from "@/components/sections/recruiter-tldr";
-import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Experience } from "@/components/sections/experience";
-import { Education } from "@/components/sections/education";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { SkillsGrid } from "@/components/sections/skills-grid";
+import { Education } from "@/components/sections/education";
 import { ContactHome } from "@/components/sections/contact-home";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 
@@ -13,10 +13,10 @@ export default function HomePage() {
       <ScrollProgress />
       <Hero />
       <RecruiterTLDR />
-      <FeaturedProjects />
       <Experience />
-      <Education />
+      <FeaturedProjects />
       <SkillsGrid />
+      <Education />
       <ContactHome />
     </>
   );

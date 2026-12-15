@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Github, Linkedin, MapPin, ArrowRight } from "lucide-react";
+import { Mail, Github, Linkedin, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -38,7 +38,7 @@ export function ContactContent() {
         <SectionHeading
           label="// contact"
           title="Let's Connect"
-          description="Looking for an engineer who builds secure systems — or investigates them? I'd like to hear about what you're working on."
+          description="Want to talk about AI infrastructure, StrokeVision, or something you're building? I'd like to hear about it."
           as="h1"
         />
 
@@ -87,36 +87,41 @@ export function ContactContent() {
 
         {/* Direct email CTA */}
         <FadeIn>
-          <div className="relative mt-16 overflow-hidden rounded-2xl border border-border bg-card p-10 text-center md:p-14">
+          <div className="relative mt-16 overflow-hidden rounded-2xl border border-border bg-card px-4 py-10 text-center sm:px-10 md:p-14">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-purple-500/5 rounded-2xl" />
             <h2 className="text-2xl font-bold text-foreground md:text-3xl">
               Prefer email?
             </h2>
             <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-              Drop me a line about the role, your team, or what you&apos;re
+              Drop me a line about your work, StrokeVision, or what you&apos;re
               building. I respond to every message.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className={buttonVariants({ variant: "accent", size: "lg" })}
+                className={buttonVariants({
+                  variant: "accent",
+                  size: "lg",
+                  className: "w-full px-2 text-base sm:w-auto sm:px-8 sm:text-lg",
+                })}
               >
-                <Mail className="h-4 w-4" />
-                Email {SITE_CONFIG.email}
+                <Mail className="h-4 w-4 shrink-0" />
+                {/* The address alone fits the narrowest phones. */}
+                <span>
+                  <span className="hidden sm:inline">Email </span>
+                  {SITE_CONFIG.email}
+                </span>
               </a>
               <CopyButton
                 text={SITE_CONFIG.email}
                 variant="secondary"
                 size="lg"
+                className="w-full text-base sm:w-auto sm:text-lg"
                 toastMessage="Email copied to clipboard"
               >
                 Copy
               </CopyButton>
             </div>
-            <p className="mt-6 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
-              <MapPin className="h-4 w-4" />
-              Oregon, USA
-            </p>
           </div>
         </FadeIn>
       </div>

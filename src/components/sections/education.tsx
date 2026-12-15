@@ -28,7 +28,7 @@ export function Education() {
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          label="Education"
+          label="Education & Achievements"
           title="Academic Background"
           align="left"
         />
@@ -40,7 +40,7 @@ export function Education() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="h-6 w-6 text-accent" />
+                    <GraduationCap className="h-6 w-6 shrink-0 text-accent" />
                     <h3 className="text-2xl font-bold text-foreground">
                       Oregon State University
                     </h3>
@@ -53,11 +53,11 @@ export function Education() {
                     Corvallis, Oregon
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="lg:text-right">
                   <span className="font-mono text-sm text-muted-foreground">
                     Sep 2022 – Jun 2026
                   </span>
-                  <div className="mt-1 flex flex-wrap justify-end gap-2">
+                  <div className="mt-1 flex flex-wrap gap-2 lg:justify-end">
                     <Badge variant="accent">3.51 GPA</Badge>
                     <Badge variant="success">
                       <Award className="mr-1 h-3 w-3" />
@@ -121,7 +121,7 @@ export function Education() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="h-6 w-6 text-accent" />
+                    <GraduationCap className="h-6 w-6 shrink-0 text-accent" />
                     <h3 className="text-2xl font-bold text-foreground">
                       Portland State University
                     </h3>
@@ -149,26 +149,34 @@ export function Education() {
           <FadeIn delay={0.1}>
             <div className="rounded-xl border border-border bg-card p-7 md:p-9">
               <h3 className="flex items-center gap-2 text-xl font-bold text-foreground">
-                <Award className="h-6 w-6 text-accent" />
+                <Award className="h-6 w-6 shrink-0 text-accent" />
                 Achievements & Leadership
               </h3>
               <ul className="mt-4 space-y-2 text-base text-muted-foreground">
                 <li className="flex gap-3">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                  <strong className="text-foreground">NCAA Division I</strong>{" "}
-                  — Men&apos;s Tennis Team, Portland State University
+                  <span>
+                    <strong className="text-foreground">NCAA Division I</strong>{" "}
+                    — Men&apos;s Tennis Team, Portland State University
+                  </span>
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                  <strong className="text-foreground">Student Ambassador</strong>{" "}
-                  — Oregon State University
+                  <span>
+                    <strong className="text-foreground">
+                      Student Ambassador
+                    </strong>{" "}
+                    — Oregon State University
+                  </span>
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                  <strong className="text-foreground">
-                    USTA Junior Championships
-                  </strong>{" "}
-                  — Multiple trophies
+                  <span>
+                    <strong className="text-foreground">
+                      USTA Junior Championships
+                    </strong>{" "}
+                    — Multiple trophies
+                  </span>
                 </li>
               </ul>
             </div>

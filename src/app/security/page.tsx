@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SecurityContent } from "./security-content";
 import { SITE_CONFIG } from "@/lib/constants";
-import { SECURITY_POSITIONING } from "@/data/security";
 
 export const metadata: Metadata = {
   title: "Security — Digital Forensics & Incident Response",
@@ -29,10 +28,9 @@ export default function SecurityPage() {
             "@type": "Person",
             "@id": `${SITE_CONFIG.url}#person`,
             name: "Andrew Vu",
-            // No `url` here: this node shares an @id with the site-wide Person
-            // in the root layout, and two different `url` values on one @id is
-            // a conflict rather than a specialisation.
-            jobTitle: SECURITY_POSITIONING.headline,
+            // No `url` or `jobTitle` here: this node shares an @id with the
+            // site-wide Person in the root layout, and two different values on
+            // one @id is a conflict rather than a specialisation.
             alumniOf: {
               "@type": "CollegeOrUniversity",
               name: "Oregon State University",

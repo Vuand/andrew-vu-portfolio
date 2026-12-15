@@ -16,7 +16,7 @@ export function Footer() {
               andrew<span className="text-accent">vu</span>
             </Link>
             <p className="mt-2 text-base text-muted-foreground">
-              Software and security engineer.
+              AI infrastructure engineer. Founder of StrokeVision.
             </p>
           </div>
 

@@ -8,7 +8,7 @@ import { ImageResponse } from "next/og";
  * checked in so it cannot drift out of sync with the site's positioning the
  * way a static PNG saying "Full-Stack Engineer" did.
  */
-export const alt = "Andrew Vu — Software & Security Engineer";
+export const alt = "Andrew Vu — AI Infrastructure Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
               letterSpacing: "-0.01em",
             }}
           >
-            Software &amp; Security Engineer
+            AI Infrastructure Engineer
           </div>
         </div>
 
@@ -82,7 +82,7 @@ export default async function OpengraphImage() {
               lineHeight: 1.4,
             }}
           >
-            Digital forensics · Secure systems design · Full-stack development
+            Software Engineer · Founder of StrokeVision · Former NCAA D1 Athlete
           </div>
           <div
             style={{
@@ -92,7 +92,7 @@ export default async function OpengraphImage() {
               color: "#6b7280",
             }}
           >
-            Oregon State University, 2026
+            Experience, selected work, and cybersecurity case studies
           </div>
         </div>
       </div>

@@ -8,19 +8,23 @@
 | `/projects` | Projects Index | Filterable project cards with tag chips |
 | `/projects/[slug]` | Project Case Study | Deep dive: problem → solution → architecture → results |
 | `/security` | Security Proof | Cybersecurity credibility page — patterns, artifacts, proof |
-| `/resume` | Resume | Embedded PDF placeholder + download button |
+| `/resume` | Resume | The public resume, experience first, with a button to request a PDF |
 | `/contact` | Contact | Email copy-to-clipboard + optional lightweight form |
 
 ---
 
 ## Homepage Section Order
 
-1. **Hero** — Headline + subhead + 2 CTAs (View Projects, Download Resume)
-2. **Recruiter TL;DR** — 4 proof bullets in a bento card
-3. **Proof Tiles** — 3 impact-oriented tiles (projects shipped, security patterns, tech breadth)
-4. **Featured Projects** — 3 project cards (SponsorHub, Home Assistant, WPI)
-5. **Skills** — Compact bento grid of skill categories
-6. **CTA** — "Let's talk" section with contact link
+1. **Hero** — Headline, subhead, 3 buttons (Explore My Work, My Experience, Get in Touch)
+2. **About Me** — Short bio beside 4 cards, each with a small scene that plays once
+3. **Professional Experience** — Current role first, then a link to the full resume
+4. **Featured Projects** — StrokeVision at full width, 3 project cards
+5. **Technical Expertise** — Tabs: Infrastructure (default), Software, Cybersecurity
+6. **Education & Achievements**
+7. **Contact**
+
+`HOME_SECTIONS` in `src/lib/constants.ts` must list these in the same order, or
+the nav highlights the wrong section while scrolling.
 
 ---
 
@@ -29,7 +33,7 @@
 **Sticky top nav** with:
 - Logo/name (left) → links to `/`
 - Links: Home, Projects, Security, Resume, Contact
-- Theme toggle (dark/light) on far right
+- Theme toggle (dark/light) on far right; dark is the default for every visitor
 - Active-section highlighting on homepage scroll
 - Mobile: hamburger menu with slide-out
 
@@ -38,19 +42,18 @@
 ## Content Priorities
 
 ### 10-Second Scan (above the fold)
-Recruiter must understand:
-1. Name + role target (Full-Stack + Security)
-2. Currently studying CS + Cybersecurity at Oregon State
-3. Has shipped real projects
-4. CTA to dig deeper
+A visitor must understand:
+1. Name and role (AI Infrastructure Engineer)
+2. Also builds software, and played Division I tennis
+3. Where to go next: work, experience, or contact
 
 ### 60-Second Read
-Recruiter should be able to:
-1. Read TL;DR bullets
-2. Scan 3 proof tiles
-3. Click into 1 project case study
-4. See tech stack breadth
-5. Find resume download + contact
+A visitor should be able to:
+1. Read About Me and see the 4 cards
+2. Read the current role
+3. Open the StrokeVision case study and move through the swing demo
+4. See the range of skills
+5. Find the resume and contact details
 
 ---
 

@@ -1,51 +1,41 @@
 # Brand & Positioning
 
 ## Primary Positioning
-**Software Engineer (Full-Stack)**
-Build, ship, and maintain production systems end-to-end — frontend to backend to infrastructure.
+**AI Infrastructure Engineer**
+Keeps the infrastructure behind AI running reliably.
 
 ## Secondary Positioning
-**Cybersecurity Engineer / AppSec-Aware Builder**
-Security isn't a bolt-on; it's embedded in how I architect, code, and review systems.
+**Software Engineer, Founder of StrokeVision, Former NCAA D1 Athlete**
+Builds intelligent software for the sport he grew up playing.
 
-## Target Roles
-- Full-Stack Software Engineer
-- Software Engineer (Backend-leaning)
-- Application Security Engineer
-- Security-Minded Software Engineer
-- DevSecOps Engineer
+Cybersecurity is supporting evidence of technical breadth. It has its own page
+(`/security`) and is not a second job title.
 
-## Target Industries
-SaaS, fintech, developer tools, security startups, cloud infrastructure, enterprise software
+## Purpose of the Site
+An established professional's personal brand, not a job search. Copy does not
+say "seeking", "open to opportunities", or address the reader as a recruiter.
 
 ## Keywords (natural usage, not stuffed)
-full-stack, security-minded, TypeScript, Python, Next.js, secure API design, threat modeling, infrastructure, production systems, shipped software
+AI infrastructure, GPU computing, Linux, Kubernetes, networking, systems reliability, Python, TypeScript, computer vision, secure systems
 
 ## Value Proposition (1 sentence)
-Full-stack engineer who ships reliable software with security built in — from validated LLM pipelines to fraud-resistant payment infrastructure.
+I keep the infrastructure behind AI running reliably and build intelligent software that brings artificial intelligence to the sport I grew up playing.
 
 ---
 
-## Hero Headlines (approved variants)
+## Hero
 
-1. **I build software that ships — and stays secure.**
-2. **Full-stack engineer. Security-first mindset.**
-3. **Shipping reliable systems from frontend to threat model.**
+- **Headline**: AI Infrastructure Engineer.
+- **Second line**: Software Engineer. Former D1 Athlete.
+- **Subhead**: the value proposition above
+- **Buttons**: Explore My Work, My Experience, Get in Touch
 
-## Subheads (approved variants)
+The degree and certificate live in Education. Professional experience is the
+strongest credential, so it comes first.
 
-1. CS + Cybersecurity @ Oregon State | Building secure, production-grade systems
-2. From validated LLM pipelines to fraud-resistant payment infra — I build what matters.
-3. Full-stack development grounded in security, reliability, and proof of work.
+## About Cards
 
----
-
-## Recruiter TL;DR (max 4 bullets)
-
-- **Full-stack builder**: Next.js, TypeScript, Python, PostgreSQL — frontend through infra
-- **Security in the architecture**: Threat models, HMAC signing, allow-listed execution, append-only ledgers
-- **Shipped production systems**: Sole-developer websites, platform migration, AI automation pipeline
-- **CS + Cybersecurity**: Oregon State BS Computer Science + Cybersecurity Certificate (3.51 GPA, Cum Laude, Dean's List)
+AI Infrastructure · Software Engineering · Founder of StrokeVision · Former NCAA D1 Athlete
 
 ---
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Mail, MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -11,11 +11,11 @@ import { SITE_CONFIG } from "@/lib/constants";
 export function ContactHome() {
   return (
     <section id="contact" className="py-14 md:py-20" aria-label="Contact">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           label="Contact"
           title="Let's Build Something Together"
-          description="Looking for an engineer who builds secure systems — or investigates them?"
+          description="Want to talk about AI infrastructure, StrokeVision, or something you're building?"
           className="[&_h2]:text-3xl [&_h2]:sm:text-4xl [&_h2]:md:text-5xl [&_h2]:leading-[1.1]"
         />
 
@@ -28,7 +28,7 @@ export function ContactHome() {
               {/* Avatar */}
               <Image
                 src="/HeadShot3.jpg"
-                alt="Andrew Vu — Software and Security Engineer"
+                alt="Andrew Vu"
                 width={112}
                 height={112}
                 className="h-[80px] w-[80px] rounded-xl object-cover object-center shadow-md shadow-accent/10 ring-2 ring-border md:h-[96px] md:w-[96px]"
@@ -42,13 +42,9 @@ export function ContactHome() {
                 {/* No whitespace-nowrap: with a longer role line and a longer
                     email CTA this ran underneath the buttons instead of
                     wrapping. The degree and year are already stated in the
-                    hero badge and the education section. */}
+                    education section. */}
                 <p className="mt-0.5 text-base text-muted-foreground sm:text-lg">
-                  Software &amp; Security Engineer
-                </p>
-                <p className="mt-1 flex items-center justify-center gap-1 text-base text-muted-foreground md:justify-start">
-                  <MapPin className="h-4 w-4 flex-shrink-0" />
-                  Oregon, USA
+                  {SITE_CONFIG.jobTitle}
                 </p>
               </div>
 
@@ -59,11 +55,15 @@ export function ContactHome() {
                   className={buttonVariants({
                     variant: "accent",
                     size: "md",
-                    className: "w-full sm:w-auto",
+                    className: "w-full px-2 sm:w-auto sm:px-6",
                   })}
                 >
                   <Mail className="h-4 w-4 shrink-0" />
-                  <span className="truncate">Email {SITE_CONFIG.email}</span>
+                  {/* The address alone fits the narrowest phones. */}
+                  <span>
+                    <span className="hidden sm:inline">Email </span>
+                    {SITE_CONFIG.email}
+                  </span>
                 </a>
                 <CopyButton
                   text={SITE_CONFIG.email}

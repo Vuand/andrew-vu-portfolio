@@ -14,7 +14,9 @@ import type { Project } from "@/data/projects";
 import { Badge } from "@/components/ui/badge";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { FadeIn } from "@/components/ui/motion-wrapper";
+import { ForehandDemo } from "@/components/projects/forehand-demo";
 import { SponsorHubDiagram } from "@/components/projects/sponsorhub-diagram";
+import { StrokeVisionDiagram } from "@/components/projects/strokevision-diagram";
 import { ScreenshotLightbox } from "@/components/projects/screenshot-lightbox";
 import { CaseSection } from "@/components/projects/case-section";
 import { getTagVariant } from "@/lib/tag-variants";
@@ -32,7 +34,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           <FadeIn>
             <Link
               href="/projects"
-              className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="-mt-3 mb-5 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to projects
@@ -136,6 +138,14 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             </p>
           </FadeIn>
 
+          {project.slug === "stroke-vision" && (
+            <FadeIn>
+              <CaseSection title="Step Through a Forehand">
+                <ForehandDemo />
+              </CaseSection>
+            </FadeIn>
+          )}
+
           {/* Problem */}
           {project.problem && (
             <FadeIn>
@@ -163,8 +173,13 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             <FadeIn>
               <CaseSection title="Architecture">
                 {project.slug === "sponsorhub" && (
-                  <div className="mb-6 overflow-hidden rounded-xl border border-border bg-muted/30 p-6">
+                  <div className="mb-6 overflow-hidden rounded-xl border border-border bg-muted/30 p-4 sm:p-6">
                     <SponsorHubDiagram />
+                  </div>
+                )}
+                {project.slug === "stroke-vision" && (
+                  <div className="mb-6 rounded-xl border border-border bg-muted/30 p-4 sm:p-6">
+                    <StrokeVisionDiagram />
                   </div>
                 )}
                 <ul className="space-y-3">
@@ -257,12 +272,14 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
                         className="group relative block aspect-[9/19.5] w-full cursor-zoom-in overflow-hidden bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         aria-label={`Enlarge screenshot: ${shot.alt}`}
                       >
+                        {/* Starts slightly enlarged: the captures have a
+                            hairline of device edge around them. */}
                         <Image
                           src={shot.src}
                           alt={shot.alt}
                           fill
                           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          className="scale-[1.02] object-cover transition-transform duration-300 group-hover:scale-[1.05]"
                         />
                       </button>
                       {shot.caption && (

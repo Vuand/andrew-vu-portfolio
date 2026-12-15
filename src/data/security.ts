@@ -1,22 +1,12 @@
 /**
- * Content for /security.
+ * Content for /security: a casework page, not a second job title. The role
+ * lives in SITE_CONFIG.jobTitle.
  *
- * TODO(andrew): these groups were written to mirror the cybersecurity
- * résumé, but the PDF currently at public/documents/ uses entirely different
- * headings ("Core Security Competencies", "Languages", "Web & APIs", ...) and
- * contains no mention of Security+, Autopsy, Wazuh, Sysmon or Active
- * Directory. The page no longer claims the two match. When you replace the
- * PDF, make the two agree and restore the cross-reference — a recruiter
- * comparing them is the whole point of listing tooling twice.
+ * Certifications are listed only once they are held, never as scheduled.
  */
 
 export const SECURITY_POSITIONING = {
-  headline: "Digital Forensics & Incident Response · Security Analyst",
-  /**
-   * Rendered as plain dated text, never as an earned-credential badge.
-   * Security+ is scheduled, not held.
-   */
-  certification: "CompTIA Security+ — scheduled August 2026",
+  headline: "Digital Forensics & Incident Response",
 } as const;
 
 export interface ToolingGroup {
@@ -162,7 +152,7 @@ export const ADDITIONAL_SECURITY_WORK: AdditionalWork[] = [
     title: "AWS IAM access-control model",
     context: "StrokeVision · iOS application, pre-release",
     detail:
-      "Implemented the access-control model for an iOS application preparing for TestFlight release: scoped S3 bucket policies and IAM roles per service, isolated each user's uploaded video under least-privilege access, and kept long-lived credentials out of the mobile client.",
+      "Implemented the access-control model for an iOS application in internal TestFlight testing: scoped S3 bucket policies and IAM roles per service, isolated each user's uploaded video under least-privilege access, and kept long-lived credentials out of the mobile client.",
     href: "/projects/stroke-vision",
     hrefLabel: "StrokeVision case study",
   },

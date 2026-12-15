@@ -7,11 +7,9 @@
 
 ## Personal
 - **Name**: Andrew Vu
-- **Phone**: 503-954-7316
 - **Email**: Andrewv11789@gmail.com
 - **LinkedIn**: linkedin.com/in/andrewvu189
 - **GitHub**: github.com/Vuand
-- **Location**: [TODO: confirm current city — Corvallis? Portland metro?]
 
 ---
 
@@ -43,10 +41,17 @@ Data Structures & Algorithms, OOP, Advanced Web Dev, Cloud App Dev, Operating Sy
 
 ## Work Experience
 
-### Co-Founder & Lead Engineer
+### AI Infrastructure Engineer
+2026 – Present
+- Support the reliability and availability of large-scale computing environments powering AI workloads
+- Diagnose and resolve infrastructure issues across hardware, networking, and distributed systems
+- Collaborate with engineering teams to maintain production system health and performance
+- Tech: Linux, Kubernetes, Cloud Infrastructure, Networking, Systems Reliability
+
+### Founder & Engineer
 **StrokeVision (Early-Stage Startup)** — Remote | 01/2026 – Present
 - Designed the app's security model: scoped each user's uploaded videos to that user in cloud storage (AWS S3), validated and constrained actions before execution, and flagged low-confidence inputs instead of guessing
-- Built the iOS app (React Native/Expo) on a Python/FastAPI backend with secure API handling and input validation across the client–server boundary; async pose-estimation pipeline runs in a background worker pool; TestFlight beta in progress
+- Built the iOS app (React Native/Expo) on a Python/FastAPI backend with secure API handling and input validation across the client–server boundary; async pose-estimation pipeline runs in a background worker pool; in internal TestFlight testing
 - Tech: React Native (Expo), TypeScript, Python, FastAPI, PostgreSQL, AWS S3, Secure API Handling
 
 ### Software Engineer (Freelance, Part-time)
@@ -90,11 +95,12 @@ Data Structures & Algorithms, OOP, Advanced Web Dev, Cloud App Dev, Operating Sy
 
 | Category | Skills |
 |---|---|
+| Infrastructure | Linux, Kubernetes, GPU computing, networking, hardware diagnostics, systems reliability, incident response |
 | Languages | Python, JavaScript/TypeScript, C/C++, SQL |
-| Web | Next.js, React, Node.js, Angular, HTML/CSS |
+| Web & Mobile | FastAPI, React Native, Next.js, React, Node.js, Angular, HTML/CSS |
 | APIs & Data | REST, JSON Schema, Swagger, Postman |
 | Cloud/DevOps | Docker, Kubernetes, CI/CD, GitHub Actions, GCP, AWS |
-| Databases | PostgreSQL, MySQL, MongoDB, Redis, Prisma |
+| Databases & Queues | PostgreSQL, Redis, Celery, MySQL, MongoDB, Prisma |
 | Security | Secure API design, input validation, IAM, Wireshark, HMAC/signing, threat modeling |
 | Systems | Linux/Windows, Agile/Scrum, SDLC, QA testing, Git |
 | AI/ML | NLP, LLM integration, prompt engineering, ML fundamentals |

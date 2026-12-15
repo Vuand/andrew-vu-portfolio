@@ -1,87 +1,39 @@
-"use client";
-
-import {
-  Code2,
-  Shield,
-  GraduationCap,
-  Trophy,
-} from "lucide-react";
-import { motion } from "framer-motion";
-import { Stagger, StaggerItem } from "@/components/ui/motion-wrapper";
-
-
-const signals = [
-  {
-    icon: GraduationCap,
-    label: "B.S. in Computer Science + Cybersecurity Certificate",
-    detail: "Oregon State University — B.S. in Computer Science + Cybersecurity Certificate, 3.51 GPA, Cum Laude, Dean's List",
-  },
-  {
-    icon: Code2,
-    label: "Full-Stack Engineer",
-    detail: "Python · Java · JavaScript · TypeScript · React · SQL · REST APIs · HTML · CSS · Docker · CI/CD · Git · AWS · GCP",
-  },
-  {
-    icon: Shield,
-    label: "Security-First",
-    detail: "Input validation, allow-listing, authZ patterns, HMAC signing, audit-ready systems",
-  },
-  {
-    icon: Trophy,
-    label: "Leadership & Discipline",
-    detail: "NCAA Division I Men's Tennis (PSU), Student Ambassador (OSU)",
-  },
-];
+import { AboutCards } from "@/components/sections/about-cards";
+import { FadeIn } from "@/components/ui/motion-wrapper";
 
 export function RecruiterTLDR() {
   return (
     <section className="py-12 md:py-16" aria-label="About me">
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Heading + intro paragraph */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 max-w-3xl"
-        >
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:items-center lg:gap-14">
+        <FadeIn>
           <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             About Me
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/80 md:text-xl">
-            I&rsquo;m a Computer Science graduate from Oregon State University with
-            a Bachelor of Science in Computer Science and a Cybersecurity
-            Certificate. I have a strong foundation in programming, algorithms,
-            data structures, cloud technologies, AI/ML, and cybersecurity,
-            supported by hands-on academic and personal projects. I enjoy
-            building full-stack applications with a security-first mindset
-            across systems, web, and cloud environments. Outside of tech, I
-            enjoy playing tennis, working out at the gym, and exploring new
-            experiences. I&rsquo;m currently seeking software or cybersecurity
-            engineering roles where I can grow.
-          </p>
-        </motion.div>
+          <div className="mt-5 max-w-3xl space-y-4 text-lg leading-relaxed text-foreground/80">
+            <p>
+              I&rsquo;m Andrew Vu, an AI infrastructure engineer, founder of
+              StrokeVision, and former NCAA Division I tennis player.
+            </p>
+            <p>
+              My professional work focuses on maintaining the reliability of
+              large-scale GPU computing environments that power AI workloads. I
+              work across Linux systems, Kubernetes, networking, and hardware
+              to diagnose and resolve infrastructure issues.
+            </p>
+            <p>
+              Outside of work, I&rsquo;m building StrokeVision, an AI-powered
+              tennis coaching platform that combines computer vision with my
+              experience as a competitive athlete.
+            </p>
+            <p>
+              The discipline, resilience, and attention to detail I developed
+              through competitive tennis continue to shape how I approach
+              engineering, entrepreneurship, and personal growth.
+            </p>
+          </div>
+        </FadeIn>
 
-        {/* Signal cards */}
-        <Stagger className="grid gap-3 sm:grid-cols-2">
-          {signals.map((item) => (
-            <StaggerItem key={item.label}>
-              <div className="flex gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/30">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10">
-                  <item.icon className="h-5 w-5 text-accent" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {item.label}
-                  </h3>
-                  <p className="mt-0.5 text-base leading-snug text-foreground/60">
-                    {item.detail}
-                  </p>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <AboutCards />
       </div>
     </section>
   );

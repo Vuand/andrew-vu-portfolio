@@ -1,11 +1,11 @@
 export const SITE_CONFIG = {
   name: "Andrew Vu",
-  title: "Andrew Vu — Software & Security Engineer",
+  title: "Andrew Vu — AI Infrastructure Engineer",
+  jobTitle: "AI Infrastructure Engineer",
   description:
-    "Software and security engineer. Digital forensics, secure systems design, and full-stack development. Oregon State University, 2026.",
+    "AI infrastructure engineer, founder of StrokeVision, and former NCAA Division I tennis player. Software projects and cybersecurity case studies.",
   url: "https://andrewvu.tech",
   email: "andrewv11789@gmail.com",
-  phone: "503-954-7316",
   github: "https://github.com/Vuand",
   linkedin: "https://www.linkedin.com/in/andrewvu189/",
 } as const;
@@ -22,13 +22,16 @@ export const NAV_LINKS = [
  * Home page scroll-spy targets. "Security" is a route, not a section, so it
  * is appended as a link — otherwise it would be unreachable from the nav
  * while the visitor is on the home page.
+ *
+ * Keep this in the same order as the sections in app/page.tsx: the scroll-spy
+ * takes the last entry that has passed the top of the window.
  */
 export const HOME_SECTIONS = [
   { id: "hero", label: "Home" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -36,21 +39,45 @@ export const HOME_SECTIONS = [
   * Routes surfaced in the home-page nav alongside the scroll-spy sections.
   * Kept to one entry: the home nav already renders six scroll-spy sections,
   * and adding more routes pushed it to eight items that crowded the bar.
-  * /resume is reachable from the two labelled hero download CTAs and the
-  * footer, so Security — the newer, less discoverable surface — takes the slot.
+  * /resume is linked from the end of the Experience section and the footer,
+  * so Security — the less discoverable surface — takes the slot.
   */
 export const HOME_NAV_ROUTES = [
   { href: "/security", label: "Security" },
 ] as const;
 
+export const INFRASTRUCTURE_SKILLS = [
+  {
+    name: "Systems",
+    skills: ["Linux", "Systems reliability", "Incident response"],
+  },
+  {
+    name: "Compute & Orchestration",
+    skills: ["GPU computing", "Kubernetes", "Cloud infrastructure"],
+  },
+  {
+    name: "Network & Hardware",
+    skills: ["Networking", "Hardware diagnostics"],
+  },
+] as const;
+
 export const SOFTWARE_SKILLS = [
   {
     name: "Languages",
-    skills: ["Python", "Java", "JavaScript/TypeScript", "C/C++", "SQL"],
+    skills: ["Python", "JavaScript/TypeScript", "Java", "C/C++", "SQL"],
   },
   {
-    name: "Web & Frameworks",
-    skills: ["Next.js", "React", "Node.js", "Angular", "HTML/CSS", "WordPress"],
+    name: "Web & Mobile",
+    skills: [
+      "FastAPI",
+      "React Native",
+      "Next.js",
+      "React",
+      "Node.js",
+      "Angular",
+      "HTML/CSS",
+      "WordPress",
+    ],
   },
   {
     name: "APIs & Data",
@@ -58,11 +85,11 @@ export const SOFTWARE_SKILLS = [
   },
   {
     name: "Cloud & DevOps",
-    skills: ["Docker", "Kubernetes", "GitHub Actions", "GCP", "AWS", "CI/CD"],
+    skills: ["Docker", "GitHub Actions", "GCP", "AWS", "CI/CD"],
   },
   {
-    name: "Databases",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"],
+    name: "Databases & Queues",
+    skills: ["PostgreSQL", "Redis", "Celery", "MySQL", "MongoDB", "Prisma"],
   },
   {
     name: "AI/ML",
@@ -82,11 +109,12 @@ export const SECURITY_SKILLS = [
   },
   {
     name: "Access Control",
-    skills: ["RBAC (Clerk, custom)", "IAM concepts", "Least privilege", "Role gating"],
+    skills: ["IAM", "RBAC (Clerk, custom)", "Least privilege", "Role gating"],
   },
   {
     name: "Data Integrity",
     skills: [
+      "Cryptography",
       "Append-only ledgers",
       "Idempotency keys",
       "Replay protection",
@@ -95,10 +123,17 @@ export const SECURITY_SKILLS = [
   },
   {
     name: "Analysis & Tooling",
-    skills: ["Threat modeling", "Wireshark", "Network analysis", "Digital forensics"],
+    skills: [
+      "Digital forensics",
+      "Vulnerability assessment",
+      "Network security",
+      "Threat modeling",
+      "Network analysis",
+      "Wireshark",
+    ],
   },
   {
-    name: "Infrastructure",
+    name: "Hardening & Compliance",
     skills: ["Server hardening", "DNS security", "PCI-compliant payments", "ADA compliance"],
   },
   {

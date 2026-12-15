@@ -1,12 +1,15 @@
-import { MapPin, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MapPin, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FadeIn } from "@/components/ui/motion-wrapper";
+import { SITE_CONFIG } from "@/lib/constants";
 
 interface Role {
   title: string;
-  company: string;
-  location: string;
+  company?: string;
+  location?: string;
   period: string;
   tech: string[];
   bullets: string[];
@@ -15,10 +18,26 @@ interface Role {
 
 const roles: Role[] = [
   {
-    title: "Founding Engineer",
+    title: SITE_CONFIG.jobTitle,
+    period: "2026 – Present",
+    tech: [
+      "Linux",
+      "Kubernetes",
+      "Cloud Infrastructure",
+      "Networking",
+      "Systems Reliability",
+    ],
+    bullets: [
+      "Support the reliability and availability of large-scale computing environments powering AI workloads.",
+      "Diagnose and resolve infrastructure issues across hardware, networking, and distributed systems.",
+      "Collaborate with engineering teams to maintain production system health and performance.",
+    ],
+  },
+  {
+    title: "Founder & Engineer",
     company: "StrokeVision (Early-Stage Startup)",
     location: "Remote",
-    period: "Jan 2026 – Jun 2026",
+    period: "Jan 2026 – Present",
     link: { label: "strokevision.app", href: "https://strokevision.app" },
     tech: [
       "React Native (Expo)",
@@ -32,7 +51,7 @@ const roles: Role[] = [
     ],
     bullets: [
       "Designed the app's security model: scoped each user's uploaded videos to that user in cloud storage (AWS S3), validated and constrained actions before execution, and flagged low-confidence inputs instead of guessing.",
-      "Built the iOS app (React Native/Expo) on a Python/FastAPI backend with secure API handling and input validation across the client–server boundary; async pose-estimation pipeline runs in a background worker pool. TestFlight beta in progress.",
+      "Built the iOS app (React Native/Expo) on a Python/FastAPI backend with secure API handling and input validation across the client–server boundary; async pose-estimation pipeline runs in a background worker pool. Now in internal TestFlight testing.",
     ],
   },
   {
@@ -80,18 +99,18 @@ export function Experience() {
     <section id="experience" className="py-14 md:py-20" aria-label="Work experience">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          label="Experience"
+          label="Professional Experience"
           title="Where I've Worked"
           align="left"
         />
 
         <div className="space-y-10">
           {roles.map((role, i) => (
-            <FadeIn key={role.company} delay={i * 0.05}>
+            <FadeIn key={`${role.title} ${role.period}`} delay={i * 0.05}>
               <div className="relative border-l-2 border-border pl-8">
                 <div className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-accent bg-background" />
 
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between">
                   <h3 className="text-xl font-semibold text-foreground">
                     {role.title}
                   </h3>
@@ -100,13 +119,17 @@ export function Experience() {
                   </span>
                 </div>
 
-                <p className="text-base font-medium text-accent">
-                  {role.company}
-                </p>
-                <p className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {role.location}
-                </p>
+                {role.company && (
+                  <p className="text-base font-medium text-accent">
+                    {role.company}
+                  </p>
+                )}
+                {role.location && (
+                  <p className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {role.location}
+                  </p>
+                )}
 
                 {role.link && (
                   <a
@@ -145,6 +168,17 @@ export function Experience() {
             </FadeIn>
           ))}
         </div>
+
+        <FadeIn>
+          <div className="mt-10">
+            <Link
+              href="/resume"
+              className={buttonVariants({ variant: "secondary" })}
+            >
+              View Full Resume <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

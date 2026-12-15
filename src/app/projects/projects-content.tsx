@@ -82,7 +82,7 @@ export function ProjectsContent() {
                 className="block h-full"
               >
                 <Card className="flex h-full flex-col">
-                  <div className="relative mb-4 h-48 overflow-hidden rounded-lg bg-muted/50">
+                  <div className="relative mb-4 aspect-[2/1] overflow-hidden md:aspect-auto md:h-48 rounded-lg bg-muted/50">
                     {project.cardVisual ? (
                       <ProjectCardVisual
                         visual={project.cardVisual}
@@ -142,11 +142,11 @@ export function ProjectsContent() {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="font-mono text-xs text-muted-foreground">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                    <span className="whitespace-nowrap font-mono text-xs text-muted-foreground">
                       {project.period}
                     </span>
-                    <span className="flex items-center gap-1 text-sm font-medium text-accent">
+                    <span className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-accent">
                       Read {getContentTypeLabel(project).toLowerCase()}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>

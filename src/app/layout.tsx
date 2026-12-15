@@ -53,7 +53,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // Dark is the default theme. The class is here too so the page is dark
+    // before (or without) JavaScript; next-themes swaps it for visitors who
+    // have chosen light.
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -66,19 +69,22 @@ export default function RootLayout({
               "@id": `${SITE_CONFIG.url}#person`,
               name: "Andrew Vu",
               url: SITE_CONFIG.url,
-              jobTitle: "Software and Security Engineer",
+              jobTitle: SITE_CONFIG.jobTitle,
               alumniOf: {
                 "@type": "CollegeOrUniversity",
                 name: "Oregon State University",
               },
               sameAs: [SITE_CONFIG.linkedin, SITE_CONFIG.github],
               knowsAbout: [
+                "AI Infrastructure",
+                "Systems Reliability",
+                "Linux",
+                "Kubernetes",
+                "Full-Stack Development",
                 "Digital Forensics",
                 "Incident Response",
-                "Security Analysis",
                 "Vulnerability Assessment",
                 "Application Security",
-                "Full-Stack Development",
                 "TypeScript",
                 "Python",
                 "Next.js",

@@ -1,6 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  FlowDiagram,
+  type Box,
+  type FlowArrow,
+  type FlowNode,
+} from "@/components/projects/flow-diagram";
+
+const LABEL =
+  "SponsorHub architecture diagram showing request flow from attribution redirect through verification, ledger, rollups, and payout";
 
 const nodeVariants = {
   hidden: { opacity: 0, scale: 0.8 },
@@ -12,9 +21,84 @@ const lineVariants = {
   visible: { pathLength: 1, opacity: 1 },
 };
 
+type Node =
+  | "redirect"
+  | "verification"
+  | "ledger"
+  | "rollups"
+  | "stripe"
+  | "state"
+  | "rbac";
+
+const NODES: Record<Node, FlowNode> = {
+  redirect: { name: "/r redirect", detail: "HMAC-signed" },
+  verification: { name: "/v verification", detail: "dedup + validate" },
+  ledger: { name: "Event Ledger", detail: "append-only", highlight: true },
+  rollups: { name: "Rollup Jobs", detail: "BullMQ + Redis" },
+  stripe: { name: "Stripe Connect", detail: "idempotent payouts" },
+  state: { name: "State Machine", detail: "guards + transitions" },
+  rbac: { name: "Clerk RBAC", detail: "brand / creator / admin" },
+};
+
+const ARROWS: readonly FlowArrow<Node>[] = [
+  { from: "redirect", to: "verification" },
+  { from: "verification", to: "ledger" },
+  { from: "ledger", to: "rollups" },
+  { from: "rollups", to: "stripe" },
+  { from: "stripe", to: "state" },
+  { from: "state", to: "rbac" },
+];
+
+const box = (x: number, y: number, w = 166): Box => ({ x, y, w, h: 66 });
+
+/** Two columns, read left to right and then back, like the wide version. */
+const PHONE_BOXES: Record<Node, Box> = {
+  redirect: box(5, 5),
+  verification: box(209, 5),
+  ledger: box(209, 109),
+  rollups: box(5, 109),
+  stripe: box(5, 213),
+  state: box(209, 213),
+  rbac: box(5, 317, 370),
+};
+
+/**
+ * The wide drawing's text shrinks to about 4px on a phone, so phones get the
+ * same boxes and arrows in their own layout.
+ */
 export function SponsorHubDiagram() {
   return (
-    <div className="w-full overflow-x-auto">
+    <>
+      <FlowDiagram
+        viewBox="0 0 380 440"
+        label={LABEL}
+        nodes={NODES}
+        arrows={ARROWS}
+        boxes={PHONE_BOXES}
+        className="sm:hidden"
+      >
+        <g textAnchor="middle" fill="var(--muted-foreground)">
+          <text
+            x="190"
+            y="412"
+            fontSize="13"
+            fontFamily="var(--font-geist-mono), monospace"
+          >
+            Draft → Funded → Live → Completed → Paid Out
+          </text>
+          <text x="190" y="433" fontSize="13">
+            Each transition requires explicit preconditions
+          </text>
+        </g>
+      </FlowDiagram>
+      <WideDiagram />
+    </>
+  );
+}
+
+function WideDiagram() {
+  return (
+    <div className="hidden w-full overflow-x-auto sm:block">
       <motion.svg
         viewBox="0 0 900 340"
         className="mx-auto w-full max-w-[900px]"
@@ -22,7 +106,7 @@ export function SponsorHubDiagram() {
         whileInView="visible"
         viewport={{ once: true }}
         role="img"
-        aria-label="SponsorHub architecture diagram showing request flow from attribution redirect through verification, ledger, rollups, and payout"
+        aria-label={LABEL}
       >
         <title>SponsorHub Architecture — Request Flow</title>
 
@@ -64,7 +148,7 @@ export function SponsorHubDiagram() {
           transition={{ duration: 0.6, delay: 0.9 }}
         />
         <motion.path
-          d="M 750 200 L 560 200"
+          d="M 750 200 L 570 200"
           stroke="var(--accent)"
           strokeWidth="2"
           fill="none"

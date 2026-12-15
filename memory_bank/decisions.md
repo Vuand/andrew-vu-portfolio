@@ -104,3 +104,26 @@
 - All color values must use CSS variable tokens
 - Components use Tailwind utilities that reference these tokens
 - Theme toggle must be accessible (keyboard, screen reader)
+
+---
+
+## ADR-005: Positioning — Lead With the Infrastructure Role
+
+**Date**: 2026-12-14
+**Status**: Accepted
+
+**Decision**: The site presents Andrew as an AI infrastructure engineer who also builds software, founded StrokeVision, and played Division I tennis. Experience moves above projects and education below skills. StrokeVision is the flagship project. `SITE_CONFIG.jobTitle` is the one place the job title is set.
+
+**Rationale**:
+- Professional experience is now a stronger credential than the degree
+- The site is no longer a job search, so copy that addressed recruiters was out of date
+- One visitor-facing resume page is easier to keep current than two PDFs
+
+**Alternatives Considered**:
+- Keep software and security as equal headlines (undersells the current role)
+- Move the security case studies into Projects (they are stronger together on their own page)
+
+**Consequences**:
+- `/security` is a casework page, not a second job title
+- Resume PDFs are sent on request and are not stored in `/public`
+- About card scenes play once, for under five seconds, and show a finished still picture when the visitor prefers reduced motion

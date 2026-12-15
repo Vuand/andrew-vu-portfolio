@@ -42,17 +42,17 @@ export function SecurityCaseStudy({ project }: { project: Project }) {
           {/* These pages are reached from both /security and /projects, so a
               single back destination would be wrong for half of arrivals. */}
           <FadeIn>
-            <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <div className="-mt-3 mb-5 flex flex-wrap items-center gap-x-4 text-sm">
               <Link
                 href="/security"
-                className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex items-center gap-1.5 py-3 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to security
               </Link>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex items-center gap-1.5 py-3 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
                 All projects
@@ -373,9 +373,9 @@ export function SecurityCaseStudy({ project }: { project: Project }) {
               <div className="mt-14 border-t border-border pt-6">
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   This page describes my own methodology, reasoning, and
-                  analysis. Course materials — assignment prompts, instructor-
-                  supplied evidence, lab handouts, and graded reports — are not
-                  reproduced here, and case-scenario names, hostnames,
+                  analysis. Course materials — assignment prompts,
+                  instructor-supplied evidence, lab handouts, and graded
+                  reports — are not reproduced here, and case-scenario names, hostnames,
                   usernames, and device identifiers have been removed.
                 </p>
               </div>

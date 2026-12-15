@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, ExternalLink, MapPin, GraduationCap, Briefcase, Trophy, Heart } from "lucide-react";
+import { Mail, ExternalLink, MapPin, GraduationCap, Briefcase, Trophy, Heart } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -14,28 +14,20 @@ export function ResumeContent() {
         <SectionHeading
           label="// resume"
           title="Andrew Vu"
-          description="Software &amp; Security Engineer &middot; Digital Forensics &middot; Secure Systems"
+          description="AI Infrastructure Engineer &middot; Founder of StrokeVision"
           as="h1"
         />
 
-        {/* Download + links */}
+        {/* This page is the public resume. PDFs go out by request, so contact
+            details are never sitting in a public file. */}
         <FadeIn>
           <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="/documents/AndrewVu_Resume_SoftwareEngineer.pdf"
-              download
+              href={`mailto:${SITE_CONFIG.email}?subject=Resume%20request`}
               className={buttonVariants({ variant: "accent" })}
             >
-              <Download className="h-4 w-4" />
-              Software Engineering Resume
-            </a>
-            <a
-              href="/documents/AndrewVu_Resume_Cybersecurity.pdf"
-              download
-              className={buttonVariants({ variant: "accent" })}
-            >
-              <Download className="h-4 w-4" />
-              Cybersecurity Resume
+              <Mail className="h-4 w-4" />
+              Request PDF Resume
             </a>
             <a
               href={SITE_CONFIG.github}
@@ -56,53 +48,44 @@ export function ResumeContent() {
           </div>
         </FadeIn>
 
-        {/* Education */}
-        <FadeIn>
-          <ResumeSection title="Education" icon={GraduationCap}>
-            <ResumeEntry
-              title="Oregon State University"
-              subtitle="BS Computer Science + Cybersecurity Certificate"
-              location="Corvallis, Oregon"
-              period="Sep 2022 – Jun 2026"
-              badges={["GPA: 3.51", "Cum Laude", "Dean's List"]}
-            >
-              <p className="mt-2 text-sm text-muted-foreground">
-                <strong className="text-foreground">Senior Capstone:</strong>{" "}
-                AI-Powered Home Assistant Integration — converting natural
-                language to validated smart-home actions via GPT-4o with secure
-                execution pipeline.
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                <strong className="text-foreground">Key Coursework:</strong>{" "}
-                Data Structures & Algorithms, Advanced Web Dev, Cloud App Dev,
-                Network Security, Digital Forensics, Cryptography, Defense
-                Against the Dark Arts (Enterprise Defense), Security
-                Governance, AI, Parallel Programming
-              </p>
-            </ResumeEntry>
-
-            <ResumeEntry
-              title="Portland State University"
-              subtitle="BS Computer Science (transferred)"
-              location="Portland, Oregon"
-              period="Sep 2020 – Jun 2022"
-            >
-              <p className="mt-2 text-sm text-muted-foreground">
-                Completed CS prerequisite coursework before transferring to
-                Oregon State.
-              </p>
-            </ResumeEntry>
-          </ResumeSection>
-        </FadeIn>
-
         {/* Experience */}
         <FadeIn>
           <ResumeSection title="Experience" icon={Briefcase}>
             <ResumeEntry
-              title="Founding Engineer"
+              title={SITE_CONFIG.jobTitle}
+              period="2026 – Present"
+              badges={[
+                "Linux",
+                "Kubernetes",
+                "Cloud Infrastructure",
+                "Networking",
+                "Systems Reliability",
+              ]}
+            >
+              <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
+                <li className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  Support the reliability and availability of large-scale
+                  computing environments powering AI workloads.
+                </li>
+                <li className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  Diagnose and resolve infrastructure issues across hardware,
+                  networking, and distributed systems.
+                </li>
+                <li className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  Collaborate with engineering teams to maintain production
+                  system health and performance.
+                </li>
+              </ul>
+            </ResumeEntry>
+
+            <ResumeEntry
+              title="Founder & Engineer"
               subtitle="StrokeVision (Early-Stage Startup)"
               location="Remote"
-              period="Jan 2026 – Jun 2026"
+              period="Jan 2026 – Present"
               link={{ label: "strokevision.app", href: "https://strokevision.app" }}
               badges={[
                 "React Native (Expo)",
@@ -128,8 +111,8 @@ export function ResumeContent() {
                   Built the iOS app (React Native/Expo) on a Python/FastAPI
                   backend with secure API handling and input validation across
                   the client&ndash;server boundary; async pose-estimation
-                  pipeline runs in a background worker pool. TestFlight beta
-                  in progress.
+                  pipeline runs in a background worker pool. Now in internal
+                  TestFlight testing.
                 </li>
               </ul>
             </ResumeEntry>
@@ -214,6 +197,45 @@ export function ResumeContent() {
           </ResumeSection>
         </FadeIn>
 
+        {/* Education */}
+        <FadeIn>
+          <ResumeSection title="Education" icon={GraduationCap}>
+            <ResumeEntry
+              title="Oregon State University"
+              subtitle="BS Computer Science + Cybersecurity Certificate"
+              location="Corvallis, Oregon"
+              period="Sep 2022 – Jun 2026"
+              badges={["GPA: 3.51", "Cum Laude", "Dean's List"]}
+            >
+              <p className="mt-2 text-sm text-muted-foreground">
+                <strong className="text-foreground">Senior Capstone:</strong>{" "}
+                AI-Powered Home Assistant Integration — converting natural
+                language to validated smart-home actions via GPT-4o with secure
+                execution pipeline.
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                <strong className="text-foreground">Key Coursework:</strong>{" "}
+                Data Structures & Algorithms, Advanced Web Dev, Cloud App Dev,
+                Network Security, Digital Forensics, Cryptography, Defense
+                Against the Dark Arts (Enterprise Defense), Security
+                Governance, AI, Parallel Programming
+              </p>
+            </ResumeEntry>
+
+            <ResumeEntry
+              title="Portland State University"
+              subtitle="BS Computer Science (transferred)"
+              location="Portland, Oregon"
+              period="Sep 2020 – Jun 2022"
+            >
+              <p className="mt-2 text-sm text-muted-foreground">
+                Completed CS prerequisite coursework before transferring to
+                Oregon State.
+              </p>
+            </ResumeEntry>
+          </ResumeSection>
+        </FadeIn>
+
         {/* Achievements */}
         <FadeIn>
           <ResumeSection title="Achievements & Leadership" icon={Trophy}>
@@ -287,8 +309,8 @@ function ResumeEntry({
   children,
 }: {
   title: string;
-  subtitle: string;
-  location: string;
+  subtitle?: string;
+  location?: string;
   period: string;
   badges?: string[];
   link?: { label: string; href: string };
@@ -297,17 +319,21 @@ function ResumeEntry({
   return (
     <div className="relative border-l-2 border-border pl-6">
       <div className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-accent" />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between">
         <h3 className="text-lg font-semibold text-foreground">{title}</h3>
         <span className="font-mono text-xs text-muted-foreground">
           {period}
         </span>
       </div>
-      <p className="text-sm text-muted-foreground">{subtitle}</p>
-      <p className="flex items-center gap-1 text-xs text-muted-foreground">
-        <MapPin className="h-3 w-3" />
-        {location}
-      </p>
+      {subtitle && (
+        <p className="text-sm text-muted-foreground">{subtitle}</p>
+      )}
+      {location && (
+        <p className="flex items-center gap-1 text-xs text-muted-foreground">
+          <MapPin className="h-3 w-3" />
+          {location}
+        </p>
+      )}
       {link && (
         <a
           href={link.href}
