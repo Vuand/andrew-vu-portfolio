@@ -43,10 +43,12 @@ Data Structures & Algorithms, OOP, Advanced Web Dev, Cloud App Dev, Operating Sy
 
 ### AI Infrastructure Engineer
 2026 – Present
-- Support the reliability and availability of large-scale computing environments powering AI workloads
-- Diagnose and resolve infrastructure issues across hardware, networking, and distributed systems
+- Maintain large-scale GPU infrastructure supporting AI workloads
+- Diagnose hardware, networking, storage and system-level failures
+- Monitor infrastructure performance and improve system reliability
+- Validate compute resources before returning them to production
 - Collaborate with engineering teams to maintain production system health and performance
-- Tech: Linux, Kubernetes, Cloud Infrastructure, Networking, Systems Reliability
+- Tech: Linux, Kubernetes, Python, Bash, Grafana, Prometheus, HPC, Networking, Cloud Infrastructure, Systems Reliability
 
 ### Founder & Engineer
 **StrokeVision (Early-Stage Startup)** — Remote | 01/2026 – Present
@@ -95,7 +97,7 @@ Data Structures & Algorithms, OOP, Advanced Web Dev, Cloud App Dev, Operating Sy
 
 | Category | Skills |
 |---|---|
-| Infrastructure | Linux, Kubernetes, GPU computing, networking, hardware diagnostics, systems reliability, incident response |
+| Infrastructure | Linux, Bash, Python, Kubernetes, NVIDIA GPUs, NVLink, GPU diagnostics, InfiniBand, RoCE, RDMA, Grafana, Prometheus, PromQL, NVIDIA Xid error analysis, hardware diagnostics, root cause analysis, HPC, cloud infrastructure, networking, systems reliability, incident response |
 | Languages | Python, JavaScript/TypeScript, C/C++, SQL |
 | Web & Mobile | FastAPI, React Native, Next.js, React, Node.js, Angular, HTML/CSS |
 | APIs & Data | REST, JSON Schema, Swagger, Postman |

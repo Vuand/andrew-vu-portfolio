@@ -57,21 +57,36 @@ export function ResumeContent() {
               badges={[
                 "Linux",
                 "Kubernetes",
-                "Cloud Infrastructure",
+                "Python",
+                "Bash",
+                "Grafana",
+                "Prometheus",
+                "HPC",
                 "Networking",
+                "Cloud Infrastructure",
                 "Systems Reliability",
               ]}
             >
               <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
                 <li className="flex gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  Support the reliability and availability of large-scale
-                  computing environments powering AI workloads.
+                  Maintain large-scale GPU infrastructure supporting AI
+                  workloads.
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  Diagnose and resolve infrastructure issues across hardware,
-                  networking, and distributed systems.
+                  Diagnose hardware, networking, storage and system-level
+                  failures.
+                </li>
+                <li className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  Monitor infrastructure performance and improve system
+                  reliability.
+                </li>
+                <li className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  Validate compute resources before returning them to
+                  production.
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />

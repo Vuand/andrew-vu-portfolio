@@ -49,15 +49,31 @@ export const HOME_NAV_ROUTES = [
 export const INFRASTRUCTURE_SKILLS = [
   {
     name: "Systems",
-    skills: ["Linux", "Systems reliability", "Incident response"],
+    skills: ["Linux", "Bash", "Python"],
   },
   {
-    name: "Compute & Orchestration",
-    skills: ["GPU computing", "Kubernetes", "Cloud infrastructure"],
+    name: "Orchestration",
+    skills: ["Kubernetes"],
   },
   {
-    name: "Network & Hardware",
-    skills: ["Networking", "Hardware diagnostics"],
+    name: "GPU Infrastructure",
+    skills: ["NVIDIA GPUs", "NVLink", "GPU diagnostics"],
+  },
+  {
+    name: "High-Performance Networking",
+    skills: ["InfiniBand", "RoCE", "RDMA"],
+  },
+  {
+    name: "Observability",
+    skills: ["Grafana", "Prometheus", "PromQL"],
+  },
+  {
+    name: "Troubleshooting",
+    skills: [
+      "NVIDIA Xid error analysis",
+      "Hardware diagnostics",
+      "Root cause analysis",
+    ],
   },
 ] as const;
 
