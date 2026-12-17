@@ -103,7 +103,7 @@ export function Hero() {
             <div className="relative">
               <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-accent/20 to-purple-500/20 blur-sm" />
               <Image
-                src="/HeadShot4.jpg"
+                src="/HeadShot5.jpg"
                 alt="Andrew Vu"
                 width={340}
                 height={420}
