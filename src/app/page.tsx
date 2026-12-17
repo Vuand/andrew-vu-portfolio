@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/hero";
+import { StoryVideo } from "@/components/sections/story-video";
 import { RecruiterTLDR } from "@/components/sections/recruiter-tldr";
 import { Experience } from "@/components/sections/experience";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
@@ -12,6 +13,7 @@ export default function HomePage() {
     <>
       <ScrollProgress />
       <Hero />
+      <StoryVideo />
       <RecruiterTLDR />
       <Experience />
       <FeaturedProjects />
