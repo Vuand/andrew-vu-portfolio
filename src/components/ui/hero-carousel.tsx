@@ -20,7 +20,8 @@ const SLIDES = [
     alt: "Andrew Vu in a linen suit leaning on the net of a clay tennis court",
   },
   {
-    src: "/HeadShot5.jpg",
+    // HeadShot5.jpg extended downward (Higgsfield inpaint, original pixels kept).
+    src: "/HeroNYC.jpg",
     alt: "Andrew Vu walking through New York's Financial District",
   },
   {
