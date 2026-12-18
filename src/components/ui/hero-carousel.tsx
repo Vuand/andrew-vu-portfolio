@@ -21,7 +21,7 @@ const SLIDES = [
   },
   {
     // HeadShot5.jpg extended downward (Higgsfield inpaint, original pixels kept).
-    src: "/HeroNYC.jpg",
+    src: "/HeroNYC2.jpg",
     alt: "Andrew Vu walking through New York's Financial District",
   },
   {
