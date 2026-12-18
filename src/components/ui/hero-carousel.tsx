@@ -30,7 +30,7 @@ const SLIDES = [
   },
 ] as const;
 
-const INTERVAL_MS = 5000;
+const INTERVAL_MS = 3000;
 /** A drag past this fraction of the frame's width changes the slide. */
 const SWIPE_FRACTION = 0.18;
 /** Pixels moved before deciding whether a gesture is a swipe or a scroll. */
