@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ArrowDown, Linkedin } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { GlitchText } from "@/components/ui/glitch-text";
+import { HeroCarousel } from "@/components/ui/hero-carousel";
 import { SITE_CONFIG } from "@/lib/constants";
 
 /** On phones the buttons stack, so they share the photo's width. */
@@ -100,18 +100,7 @@ export function Hero() {
 
           {/* Photo column */}
           <div className="flex-shrink-0">
-            <div className="relative">
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-accent/20 to-purple-500/20 blur-sm" />
-              <Image
-                src="/HeadShot5.jpg"
-                alt="Andrew Vu"
-                width={340}
-                height={420}
-                sizes="(max-width: 1023px) 260px, 340px"
-                className="relative h-[340px] w-[260px] rounded-2xl border-2 border-border object-cover shadow-2xl lg:h-[420px] lg:w-[340px]"
-                priority
-              />
-            </div>
+            <HeroCarousel />
           </div>
         </div>
       </div>
