@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 const SLIDES = [
   {
-    src: "/HeroTennis2.jpg",
+    src: "/HeroTennis3.jpg",
     alt: "Andrew Vu in a linen suit leaning on the net of a clay tennis court",
   },
   {
